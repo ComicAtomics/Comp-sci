@@ -1,0 +1,43 @@
+# Read dice toss values (1–6) until space,
+#  count how often each face appears, 
+# reject out-of-bounds values, and print the counts.
+max_val = 6
+
+def dicetoss():
+    values = []
+    typing = True
+    while typing:
+        raw = input("enter the value of the dice toss (blank to quit):")
+        if raw == "":
+            typing = False
+        else:
+            try:
+                num = int(raw)
+                if num > max_val or num < 1:
+                    print("please try again")
+                else: 
+                    values.append(num)
+            except ValueError:
+                print("please try again")
+    return(values)
+
+def frequencylist(results):
+    counts = [0] * (max_val + 1)
+    for roll in results:
+        if 1<= roll <= max_val:
+            counts[roll] += 1
+        else:
+            print("out of range")
+    return counts
+ 
+def main():
+    results = dicetoss()
+    if len(results) == 0:
+        print("error, there must be more than 0 results inputted.")
+    else:
+        counts = frequencylist(results)
+        for face in range(1,len(counts)):
+            print(f"side: {face}, frequency: {counts[face]}")
+
+if __name__ == "__main__":
+    main()
