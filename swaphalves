@@ -1,0 +1,20 @@
+#swap halves
+
+def swap_halves(values):
+    half = len(values) // 2
+    i = 0
+    j = half
+
+    while i < half:
+        values[i], values[j] = values[j], values[i]
+        i += 1
+        j += 1
+
+    return values
+
+def main():
+    values = [int(x.strip()) for x in input("Enter numbers: ").split(",")]
+    print(swap_halves(values))
+
+if __name__ == "__main__":
+    main()
