@@ -1,0 +1,39 @@
+# The final quiz score for a student is computed
+# by adding up all of the scores except the lowest two
+# For example, if the scores are: 8, 4, 7, 9, 9, 7, 5, 10
+# The final score is 50
+
+def read_scores():
+    values = []
+    typing = True
+    while typing:
+        raw = input("enter test score (blank to finish): ")
+        if raw == "":
+            typing = False
+        else:
+            try:
+                values.append(float(raw))
+            except ValueError:
+                print("please try again")
+    return values
+
+def removeminimum(values):
+    smallest_position = 0
+    for i in range(1, len(values)):
+        if values[i] < values[smallest_position]:
+            smallest_position = i
+    values.pop(smallest_position)
+
+def main():
+    scores = read_scores()
+    if len(scores) < 2:
+        print("error, atleast 2 test scores required.")
+    else:
+        removeminimum(scores)
+        removeminimum(scores)
+        print(scores)
+        total = sum(scores)
+        print(total)
+
+if __name__ == "__main__":
+    main()
